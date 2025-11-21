@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo | CS Imports</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* RESET E BASE */
+        :root {
+            --primary-black: #000000;
+            --deep-blue: #0a1628;
+            --accent-blue: #1e3a5f;
+            --pure-white: #FFFFFF;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --success-green: #28a745;
+            --danger-red: #dc3545;
+            --gradient-primary: linear-gradient(135deg, #0a1628 0%, #1e3a5f 100%);
+            --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 24px rgba(0, 0, 0, 0.12);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            height: fit-content;
+        }
+
+        /* TELAS */
+        .login-container {
+            max-width: 450px;
+            text-align: center;
+            margin: auto;
+            padding: 60px 40px;
+        }
+
+        .login-container h1 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .login-subtitle {
+            color: #6c757d;
+            margin-bottom: 40px;
+            font-size: 0.95rem;
+        }
+
+        .admin-container {
+            display: none;
+        }
+
+        /* ELEMENTOS DE FORMULÁRIO */
+        h1 {
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            color: var(--primary-black);
+            font-weight: 800;
+        }
+
+        h2 {
+            margin-top: 50px;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            color: var(--primary-black);
+            font-weight: 700;
+            padding-top: 30px;
+            border-top: 2px solid var(--gray-200);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #495057;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            font-size: 1rem;
+            background: var(--pure-white);
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 4px rgba(30, 58, 95, 0.1);
+        }
+
+        /* BOTÕES */
+        button {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(30, 58, 95, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-sair {
+            background: var(--gray-200);
+            color: #495057;
+            width: auto;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+            float: right;
+            margin-bottom: 20px;
+        }
+
+        .btn-sair:hover {
+            background: var(--gray-300);
+        }
+
+        /* ÁREA DE VARIAÇÕES */
+        .variacao-box {
+            background: var(--gray-100);
+            padding: 20px;
+            border-radius: 14px;
+            border: 2px solid var(--gray-200);
+            margin-bottom: 25px;
+        }
+
+        .variacao-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .variacao-input-group input {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-add-var {
+            width: auto;
+            padding: 14px 24px;
+            background: var(--success-green);
+            font-size: 0.9rem;
+        }
+
+        .btn-add-var:hover {
+            background: #218838;
+        }
+
+        .variacao-lista {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .variacao-lista li {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            background: white;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            align-items: center;
+            border: 1px solid var(--gray-200);
+        }
+
+        .variacao-lista li>div {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .variacao-lista img {
+            width: 35px;
+            height: 35px;
+            object-fit: contain;
+            border-radius: 6px;
+            border: 1px solid var(--gray-200);
+        }
+
+        .variacao-lista button {
+            background: #ffebec;
+            color: var(--danger-red);
+            width: auto;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+
+        /* LISTA DE PRODUTOS */
+        #listaProdutos {
+            margin-top: 40px;
+        }
+
+        .item {
+            background: white;
+            border: 2px solid var(--gray-200);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 14px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-blue);
+        }
+
+        .item-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .item-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .item-info img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            border-radius: 10px;
+            border: 2px solid var(--gray-200);
+            padding: 5px;
+            background: var(--gray-100);
+        }
+
+        .item-info strong {
+            font-size: 1.1rem;
+            color: var(--primary-black);
+        }
+
+        .item-info span {
+            color: var(--success-green);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .btn-del-prod {
+            background: var(--danger-red);
+            width: auto;
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+
+        .btn-del-prod:hover {
+            background: #c82333;
+        }
+
+        /* CORES EXISTENTES */
+        .cores-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 15px;
+            border-top: 1px solid var(--gray-200);
+        }
+
+        .tag-cor {
+            display: inline-flex;
+            align-items: center;
+            background: var(--gray-100);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid var(--gray-200);
+            color: #495057;
+            font-weight: 500;
+        }
+
+        .tag-cor img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+            margin-right: 8px;
+            border-radius: 50%;
+            background: white;
+            border: 1px solid var(--gray-200);
+        }
+
+        .btn-del-cor {
+            background: none;
+            color: var(--danger-red);
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 0 0 0 8px;
+            width: auto;
+            line-height: 1;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .btn-del-cor:hover {
+            color: #c82333;
+        }
+
+        /* FORMULÁRIO DE COR EM PRODUTO EXISTENTE */
+        .add-cor-existente {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            background: var(--gray-100);
+            padding: 15px;
+            border-radius: 12px;
+            flex-wrap: wrap;
+        }
+
+        .add-cor-existente input {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px;
+            font-size: 0.95rem;
+        }
+
+        .btn-mini-add {
+            background: var(--success-green);
+            width: auto;
+            padding: 12px 24px;
+            font-size: 0.9rem;
+        }
+
+        .btn-mini-add:hover {
+            background: #218838;
+        }
+
+        /* MENSAGENS */
+        .loading-msg {
+            text-align: center;
+            color: #6c757d;
+            padding: 40px;
+            font-size: 1rem;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+
+            .login-container {
+                padding: 40px 20px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .variacao-input-group,
+            .add-cor-existente {
+                flex-direction: column;
+            }
+
+            .variacao-input-group input,
+            .add-cor-existente input {
+                width: 100%;
+            }
+
+            .btn-add-var,
+            .btn-mini-add {
+                width: 100%;
+            }
+
+            .item-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .btn-del-prod {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- TELA DE LOGIN -->
+        <div class="login-container" id="loginScreen">
+            <h1>🔒 Área Administrativa</h1>
+            <p class="login-subtitle">Acesso restrito para administradores</p>
+            <div class="form-group">
+                <input type="password" id="adminPassword" placeholder="Digite a senha de acesso">
+            </div>
+            <button onclick="verificarSenha()">Entrar</button>
+        </div>
+
+        <!-- PAINEL ADMINISTRATIVO -->
+        <div class="admin-container" id="adminPanel">
+            <button class="btn-sair" onclick="location.reload()">Sair</button>
+            <div style="clear: both;"></div>
+
+            <h1>📦 Novo Produto</h1>
+
+            <div class="form-group">
+                <label>Nome do Produto</label>
+                <input type="text" id="nome" placeholder="Ex: iPhone 15 Pro Max">
+            </div>
+
+            <div class="form-group">
+                <label>Preço (R$)</label>
+                <input type="number" id="preco" placeholder="0.00" step="0.01">
+            </div>
+
+            <div class="form-group">
+                <label>Categoria</label>
+                <select id="categoria">
+                    <option value="smartphone">Smartphones</option>
+                    <option value="watch">Apple Watch</option>
+                    <option value="mac">MacBook</option>
+                    <option value="jbl">JBL</option>
+                    <option value="airpods">AirPods</option>
+                    <option value="ipad">iPad</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Cores e Imagens</label>
+                <div class="variacao-box">
+                    <div class="variacao-input-group">
+                        <input type="text" id="varCor" placeholder="Cor (Ex: Preto Espacial)">
+                        <input type="text" id="varImg" placeholder="URL da Imagem">
+                        <button class="btn-add-var" onclick="adicionarVariacao()">+ Adicionar</button>
+                    </div>
+                    <ul id="listaVariacoes" class="variacao-lista"></ul>
+                </div>
+            </div>
+
+            <button id="btnAdd">💾 Salvar Produto</button>
+
+            <h2>📋 Gerenciar Catálogo</h2>
+            <div id="listaProdutos">
+                <p class="loading-msg">Carregando produtos...</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { db } from './firebase-config.js';
+        import { collection, addDoc, getDocs, deleteDoc, updateDoc, getDoc, doc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        let variacoesTemp = [];
+
+        window.verificarSenha = function () {
+            if (document.getElementById('adminPassword').value === "cs2024") {
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                carregarLista();
+            } else {
+                alert("❌ Senha incorreta!");
+            }
+        }
+
+        window.adicionarVariacao = function () {
+            const cor = document.getElementById('varCor').value;
+            const img = document.getElementById('varImg').value || 'fones.png';
+            if (!cor) {
+                alert("⚠️ Digite o nome da cor!");
+                return false;
+            }
+            variacoesTemp.push({ cor, imagem: img });
+            renderizarVariacoes();
+            document.getElementById('varCor').value = '';
+            document.getElementById('varImg').value = '';
+            return true;
+        }
+
+        window.removerVariacao = function (index) {
+            variacoesTemp.splice(index, 1);
+            renderizarVariacoes();
+        }
+
+        function renderizarVariacoes() {
+            const lista = document.getElementById('listaVariacoes');
+            lista.innerHTML = '';
+            variacoesTemp.forEach((v, index) => {
+                lista.innerHTML += `
+                    <li>
+                        <div>
+                            <img src="${v.imagem}" onerror="this.src='fones.png'">
+                            <strong>${v.cor}</strong>
+                        </div>
+                        <button onclick="removerVariacao(${index})">✕ Remover</button>
+                    </li>`;
+            });
+        }
+
+        document.getElementById('btnAdd').addEventListener('click', async () => {
+            const nome = document.getElementById('nome').value;
+            const preco = parseFloat(document.getElementById('preco').value);
+            const categoria = document.getElementById('categoria').value;
+            const corInput = document.getElementById('varCor').value;
+
+            if (variacoesTemp.length === 0 && corInput) adicionarVariacao();
+
+            if (!nome || !preco) {
+                alert("⚠️ Preencha nome e preço!");
+                return;
+            }
+            if (variacoesTemp.length === 0) {
+                alert("⚠️ Adicione pelo menos uma cor!");
+                return;
+            }
+
+            try {
+                const btn = document.getElementById('btnAdd');
+                btn.innerText = "⏳ Salvando...";
+                btn.disabled = true;
+                await addDoc(collection(db, "produtos"), { nome, preco, categoria, variacoes: variacoesTemp });
+                alert("✅ Produto salvo com sucesso!");
+                btn.innerText = "💾 Salvar Produto";
+                btn.disabled = false;
+                document.getElementById('nome').value = '';
+                document.getElementById('preco').value = '';
+                variacoesTemp = [];
+                renderizarVariacoes();
+                carregarLista();
+            } catch (e) {
+                alert("❌ Erro: " + e.message);
+            }
+        });
+
+        window.adicionarCorEmExistente = async function (docId) {
+            const inputCor = document.getElementById(`nova-cor-${docId}`);
+            const inputImg = document.getElementById(`nova-img-${docId}`);
+            const cor = inputCor.value;
+            const imagem = inputImg.value || 'fones.png';
+
+            if (!cor) {
+                alert("⚠️ Digite o nome da cor!");
+                return;
+            }
+
+            try {
+                const produtoRef = doc(db, "produtos", docId);
+                const docSnap = await getDoc(produtoRef);
+                if (docSnap.exists()) {
+                    const variacoes = docSnap.data().variacoes || [];
+                    variacoes.push({ cor, imagem });
+                    await updateDoc(produtoRef, { variacoes });
+                    alert("✅ Cor adicionada com sucesso!");
+                    carregarLista();
+                }
+            } catch (e) {
+                alert("❌ Erro: " + e.message);
+            }
+        }
+
+        async function carregarLista() {
+            const divLista = document.getElementById('listaProdutos');
+            divLista.innerHTML = '<p class="loading-msg">⏳ Atualizando lista...</p>';
+            const querySnapshot = await getDocs(collection(db, "produtos"));
+            divLista.innerHTML = '';
+
+            if (querySnapshot.empty) {
+                divLista.innerHTML = '<p class="loading-msg">Nenhum produto cadastrado.</p>';
+                return;
+            }
+
+            querySnapshot.forEach((docSnap) => {
+                const p = docSnap.data();
+                const docId = docSnap.id;
+                const imgCapa = p.variacoes && p.variacoes.length > 0 ? p.variacoes[0].imagem : 'fones.png';
+
+                let coresHtml = '';
+                if (p.variacoes) {
+                    p.variacoes.forEach((v, idx) => {
+                        coresHtml += `
+                            <div class="tag-cor">
+                                <img src="${v.imagem}" onerror="this.src='fones.png'">
+                                ${v.cor}
+                                <button class="btn-del-cor" onclick="deletarCor('${docId}', ${idx})">×</button>
+                            </div>
+                        `;
+                    });
+                }
+
+                const div = document.createElement('div');
+                div.className = 'item';
+                div.innerHTML = `
+                    <div class="item-header">
+                        <div class="item-info">
+                            <img src="${imgCapa}" onerror="this.src='fones.png'">
+                            <div>
+                                <strong>${p.nome}</strong><br>
+                                <span>R$ ${p.preco.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
+                            </div>
+                        </div>
+                        <button class="btn-del-prod" onclick="deletarProduto('${docId}')">🗑️ Excluir</button>
+                    </div>
+                    
+                    <div class="cores-container">${coresHtml}</div>
+
+                    <div class="add-cor-existente">
+                        <input type="text" id="nova-cor-${docId}" placeholder="Nova Cor">
+                        <input type="text" id="nova-img-${docId}" placeholder="URL da Imagem">
+                        <button class="btn-mini-add" onclick="adicionarCorEmExistente('${docId}')">+ Adicionar Cor</button>
+                    </div>
+                `;
+                divLista.appendChild(div);
+            });
+        }
+
+        window.deletarProduto = async function (id) {
+            if (confirm("⚠️ Deseja realmente excluir este produto?")) {
+                await deleteDoc(doc(db, "produtos", id));
+                alert("✅ Produto excluído!");
+                carregarLista();
+            }
+        }
+
+        window.deletarCor = async function (docId, indexCor) {
+            if (!confirm("⚠️ Deseja excluir esta cor?")) return;
+            try {
+                const produtoRef = doc(db, "produtos", docId);
+                const docSnap = await getDoc(produtoRef);
+                if (docSnap.exists()) {
+                    let novasVariacoes = docSnap.data().variacoes;
+                    novasVariacoes.splice(indexCor, 1);
+                    await updateDoc(produtoRef, { variacoes: novasVariacoes });
+                    alert("✅ Cor excluída!");
+                    carregarLista();
+                }
+            } catch (e) {
+                alert("❌ Erro: " + e.message);
+            }
+        }
+    </script>
+</body>
+
+</html>
